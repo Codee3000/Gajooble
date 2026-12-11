@@ -1,0 +1,31 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+# I <3 Devesto. I should actually comment stuff. uh this make devesto do its thing.
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "return self.base.suit == suit"
+position = "before"
+match_indent = false
+payload = '''
+if next(find_joker('Devesto')) and (self.base.suit == 'Hearts' or self.base.suit == 'Spades') and (suit == 'Hearts' or suit == 'Spades') then
+  return true
+end
+'''
+
+# this makes it so everything works.
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "if next(find_joker('Smeared Joker')) and (self.base.suit == 'Hearts' or self.base.suit == 'Diamonds') == (suit == 'Hearts' or suit == 'Diamonds') then"
+position = "before"
+match_indent = false
+payload = '''
+if next(find_joker('Devesto')) and next(find_joker('Smeared Joker')) then
+  return true
+end
+'''
+

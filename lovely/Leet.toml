@@ -1,0 +1,111 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+#7urn5 511 73x7 1n70 1337 5p34k
+#turns all text into leet speak
+
+#Changes the localize function first
+[[patches]]
+[patches.pattern]
+target = "functions/misc_functions.lua"
+pattern = "return G.localization.misc.dictionary[args] or 'ERROR'"
+position = "at"
+match_indent = false
+payload = '''
+if G.GAME and G.GAME.modifiers and  G.GAME.modifiers.leet then
+  return GJ_UTIL.t013375p34k(G.localization.misc.dictionary[args]) or 'ERROR'
+else
+  return G.localization.misc.dictionary[args] or 'ERROR'
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "functions/misc_functions.lua"
+pattern = "if misc_cat and G.localization.misc[misc_cat] then return G.localization.misc[misc_cat][args] or 'ERROR' end"
+position = "at"
+match_indent = false
+payload = '''
+
+if misc_cat and G.localization.misc[misc_cat] then
+  if G.GAME and G.GAME.modifiers and  G.GAME.modifiers.leet then
+    return GJ_UTIL.t013375p34k(G.localization.misc[misc_cat][args]) or 'ERROR'
+  else
+    return G.localization.misc[misc_cat][args] or 'ERROR'
+  end
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "functions/misc_functions.lua"
+pattern = "return multi_line"
+position = "before"
+match_indent = false
+payload = '''
+if G.GAME and G.GAME.modifiers and  G.GAME.modifiers.leet then
+  multi_line = GJ_UTIL.t013375p34k(multi_line)
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "functions/misc_functions.lua"
+pattern = "return assembled_strings or {'ERROR'}"
+position = "before"
+match_indent = false
+payload = '''
+if assembled_strings and G.GAME and G.GAME.modifiers and  G.GAME.modifiers.leet then
+  assembled_strings = GJ_UTIL.t013375p34k(assembled_strings)
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "functions/misc_functions.lua"
+pattern = "if ret_string then return ret_string end"
+position = "before"
+match_indent = false
+payload = '''
+if ret_string and G.GAME and G.GAME.modifiers and  G.GAME.modifiers.leet then
+  ret_string = GJ_UTIL.t013375p34k(ret_string)
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "functions/misc_functions.lua"
+pattern = """if args.type == 'name' or args.type == 'text' then return final_line end
+    args.nodes[#args.nodes+1] = final_line"""
+position = "at"
+match_indent = false
+payload = '''
+if args.type == 'name' or args.type == 'text' then 
+  final_line = GJ_UTIL.t013375p34k(final_line)
+  return final_line
+end
+if  G.GAME and G.GAME.modifiers and  G.GAME.modifiers.leet then
+  args.nodes[#args.nodes+1] = GJ_UTIL.t013375p34k(final_line)
+else
+  args.nodes[#args.nodes+1] = final_line
+end
+'''
+
+#Now changes the names,descriptions, and labels of cards
+# also may i add that modifing the actual game code instead of adding to it makes me feel real cool. like im hacking into the mainframe to make text funky.
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "self.label = self.ability.name"
+position = "at"
+match_indent = false
+payload = '''
+if G.GAME and G.GAME.modifiers and  G.GAME.modifiers.leet then 
+  self.label = GJ_UTIL.t013375p34k(self.ability.name)
+else
+  self.label = self.ability.name
+end
+'''

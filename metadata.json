@@ -1,0 +1,11 @@
+{
+    "id": "gajooble",
+    "name": "Gajooble",
+    "prefix": "gajooble",
+    "author": ["Code_e1"],
+    "description": "A balala mod that adds a little bit of everything. You can turn on and off cirtain things in the settings.",
+    "main_file": "gajooble.lua",
+    "badge_colour": "f8ce28",
+    "version": "0.4",
+    "dependencies": ["Steamodded (>=1.0.0~BETA-0827)","Talisman (>=2.2.0a)"]
+}

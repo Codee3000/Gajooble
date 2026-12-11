@@ -1,0 +1,70 @@
+
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+#Devesto has all the showtime logic while the cavendish and gros also needs to be buffed
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = """if self.ability.name == 'Cavendish' then
+    return {
+        message = localize{type='variable',key='a_xmult',vars={self.ability.extra.Xmult}},
+        Xmult_mod = self.ability.extra.Xmult,
+    }
+end"""
+position = "at"
+match_indent = false
+payload = """if self.ability.name == 'Cavendish' then
+    if #G.jokers.cards == 2 and (G.jokers.cards[1].ability.name == "Devesto" or G.jokers.cards[2].ability.name == "Devesto") then
+        return {
+            message = localize{type='variable',key='a_xmult',vars={self.ability.extra.Xmult}},
+            Xmult_mod = self.ability.extra.Xmult ^ 3,
+        }
+    end
+    return {
+        message = localize{type='variable',key='a_xmult',vars={self.ability.extra.Xmult}},
+        Xmult_mod = self.ability.extra.Xmult,
+    }
+end"""
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = """if self.ability.name == 'Gros Michel' then
+    return {
+        message = localize{type='variable',key='a_mult',vars={self.ability.extra.mult}},
+        mult_mod = self.ability.extra.mult,
+    }
+end"""
+position = "at"
+match_indent = false
+payload = """if self.ability.name == 'Gros Michel' then
+    if #G.jokers.cards == 2 and (G.jokers.cards[1].ability.name == "Devesto" or G.jokers.cards[2].ability.name == "Devesto") then
+        return {
+            message = localize{type='variable',key='a_mult',vars={self.ability.extra.mult ^ 2}},
+            mult_mod = self.ability.extra.mult ^ 2,
+        }
+    end
+    return {
+        message = localize{type='variable',key='a_mult',vars={self.ability.extra.mult}},
+        mult_mod = self.ability.extra.mult,
+    }
+end"""
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = """if pseudorandom(self.ability.name == 'Cavendish' and 'cavendish' or 'gros_michel') < G.GAME.probabilities.normal/self.ability.extra.odds then """
+position = "at"
+match_indent = false
+payload = """if pseudorandom(self.ability.name == 'Cavendish' and 'cavendish' or 'gros_michel') < G.GAME.probabilities.normal/self.ability.extra.odds and not (#G.jokers.cards == 2 and (G.jokers.cards[1].ability.name == "Devesto" or G.jokers.cards[2].ability.name == "Devesto")) then """
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = """if self.ability.name == 'Gros Michel' or self.ability.name == 'Cavendish' then"""
+position = "at"
+match_indent = false
+payload = """if (self.ability.name == 'Gros Michel' or self.ability.name == 'Cavendish') and not self.ability.eternal then"""

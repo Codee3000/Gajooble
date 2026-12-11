@@ -1,0 +1,22 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+
+#This is for Big Gun. 
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = """if center.name == "Half Joker" and (center.discovered or self.bypass_discovery_center) then 
+        H = H/1.7
+        self.T.h = H
+    end"""
+
+position = "before"
+match_indent = false
+
+payload = """if center.name == "Gun" and (center.discovered or self.bypass_discovery_center) then 
+        self.T.w = W * 3
+        self.T.h = H
+    end"""

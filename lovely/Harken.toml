@@ -1,0 +1,20 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+#Suprisingly little to do here. cool how both Die of Death jokers need to have lovely involved.
+#everytime play_sound is called it adds an item to a list. Want to change it so it contains more info on each item later so its a list but right now it doesnt contain any meaningful information and could just be a number.
+
+[[patches]]
+[patches.pattern]
+target = "functions/misc_functions.lua"
+pattern = "G.ARGS.play_sound.overlay_menu = not (not G.OVERLAY_MENU)"
+position = "after"
+match_indent = false
+payload = '''
+local _,success = pcall(function() sendDebugMessage(tostring(GJ_UTIL.TotalSounds), "Gajooble") end)
+if GJ_UTIL and GJ_UTIL.TotalSounds then
+  GJ_UTIL.TotalSounds = GJ_UTIL.TotalSounds + 1
+end
+'''

@@ -1,0 +1,102 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+#LOADSAMONEY Double tag stuff. -------------
+
+[[patches]]
+[patches.pattern]
+target = "tag.lua"
+pattern = "ease_dollars(math.min(self.config.max, math.max(0,G.GAME.dollars)), true)"
+position = "at"
+match_indent = false
+payload = '''
+if G.GAME.modifiers and G.GAME.modifiers.EconTagBuff then
+    ease_dollars(math.min(self.config.max, math.max(0,G.GAME.dollars)) * 2, true)
+else   
+    ease_dollars(math.min(self.config.max, math.max(0,G.GAME.dollars)), true)
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "tag.lua"
+pattern = "ease_dollars((G.GAME.skips or 0)*self.config.skip_bonus)"
+position = "at"
+match_indent = false
+payload = '''
+if G.GAME.modifiers and G.GAME.modifiers.EconTagBuff then
+    ease_dollars(2 * (G.GAME.skips or 0)*self.config.skip_bonus)
+else   
+    ease_dollars((G.GAME.skips or 0)*self.config.skip_bonus)
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "tag.lua"
+pattern = "ease_dollars((G.GAME.unused_discards or 0)*self.config.dollars_per_discard)"
+position = "at"
+match_indent = false
+payload = '''
+if G.GAME.modifiers and G.GAME.modifiers.EconTagBuff then
+    ease_dollars(2 * (G.GAME.unused_discards or 0)*self.config.dollars_per_discard)
+else   
+    ease_dollars((G.GAME.unused_discards or 0)*self.config.dollars_per_discard)
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "tag.lua"
+pattern = "ease_dollars((G.GAME.hands_played or 0)*self.config.dollars_per_hand)"
+position = "at"
+match_indent = false
+payload = '''
+if G.GAME.modifiers and G.GAME.modifiers.EconTagBuff then
+    ease_dollars(2 * (G.GAME.hands_played or 0)*self.config.dollars_per_hand)
+else   
+    ease_dollars((G.GAME.hands_played or 0)*self.config.dollars_per_hand)
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "tag.lua"
+pattern = "dollars = self.config.dollars,"
+position = "at"
+match_indent = false
+payload = '''
+dollars = self.config.dollars * 2,
+'''
+
+#Double tarot stuffs ------------------------
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "ease_dollars(self.ability.money, true)"
+position = "at"
+match_indent = false
+payload = '''
+if G.GAME.modifiers and G.GAME.modifiers.EconTagBuff then
+    ease_dollars(self.ability.money * 2, true)
+else   
+    ease_dollars(self.ability.money, true)
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "ease_dollars(math.max(0,math.min(G.GAME.dollars, self.ability.extra)), true)"
+position = "at"
+match_indent = false
+payload = '''
+if G.GAME.modifiers and G.GAME.modifiers.EconTagBuff then
+    ease_dollars(math.max(0,math.min(G.GAME.dollars, self.ability.extra)) * 2, true)
+else
+    ease_dollars(math.max(0,math.min(G.GAME.dollars, self.ability.extra)), true)
+end
+'''

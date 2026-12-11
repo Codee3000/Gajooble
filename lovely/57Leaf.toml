@@ -1,0 +1,30 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+# makes 57 leaf clover do its thing.
+[[patches]]
+[patches.pattern]
+target = "game.lua"
+pattern = "joker_max = 2,"
+position = "after"
+match_indent = false
+payload = '''
+rarity_rerolls = 0,
+'''
+
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = "local card = create_card(v.type, area, nil, nil, nil, nil, nil, 'sho')"
+position = "at"
+match_indent = false
+payload = '''
+local rarity = nil
+if v.type == 'Joker' and area == G.shop_jokers then
+    rarity = pseudorandom("RandomRarity")^(1/(G.GAME.shop.rarity_rerolls + 1))
+    sendDebugMessage("Selected Rarity: "..tostring(rarity), "Gajooble")
+end
+local card = create_card(v.type, area, nil, rarity, nil, nil, nil, 'sho')
+'''
